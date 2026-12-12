@@ -2,7 +2,7 @@
 
 This pilot will test whether a withdrawal on the Apothem testnet requires both the classical ECDSA signature and the post-quantum ML-DSA-65 signature on the same payment. The Apothem deployment and test results are pending.
 
-Start with the local hybrid wallet. The package includes a candidate Solidity account. All addresses and keys used in the fixture are synthetic. No live deployment is configured.
+For an isolated EVM deployment, see the [local devnet instructions and test receipts](devnet/README.md). Start with the local hybrid wallet. The package includes a candidate Solidity account. All addresses and keys used in the fixture are synthetic. No live deployment is configured.
 
 ## Run the hybrid wallet
 
@@ -22,7 +22,7 @@ Use SHA-256 over eight 32-byte ABI words in this order: SHA-256 of the ASCII dom
 
 HybridAccount.sol contains the candidate account and verifier ABI. It commits both keys at construction, checks both signatures before the external call, increments the nonce and reverts the increment if the call reverts. Any relayer can submit. The classical owner is the Ethereum-style address derived from the secp256k1 public key. A relayer supplies Ethereum recovery value 27 or 28 for the normalized r,s pair; for the public fixture try both off-chain and select the one recovering the expected owner. Caller must bind the actual deployed account address, network, current nonce, destination, amount, expiry and calldata before signing. For token transfers check the token-specific outcome and exchange ledger as well as transaction success.
 
-The ML-DSA verifier is an integration dependency: implement the specified boolean ABI with an independently reviewed immutable verifier or a client-provided precompile and adapter. No verifier address or protocol activation is assumed. Do not fund this prototype. No admin or recovery path is included. Key rotation, recovery, allowance policy, partner custody integration, cross-client EVM tests, verifier gas metering and independent review remain necessary for the proposed rollout. The Solidity component has not been compiled or exercised in an EVM here.
+The ML-DSA verifier is an integration dependency: implement the specified boolean ABI with an independently reviewed immutable verifier or a client-provided precompile and adapter. No verifier address or protocol activation is assumed. Do not fund this prototype. No admin or recovery path is included. Key rotation, recovery, allowance policy, partner custody integration, cross-client EVM tests, verifier gas metering and independent review remain necessary for the proposed rollout. The separate local devnet exercises the Solidity component with a test-only native verifier.
 
 ## Apothem acceptance plan
 

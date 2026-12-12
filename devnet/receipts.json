@@ -1,0 +1,122 @@
+{
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "chain": 131277322940537,
+  "receipts": [
+    {
+      "case": "deploy",
+      "block": 1,
+      "tx": "0x8bf2717fa709c9e7dede11f1a44fcaa28b959796d955bea336f795dc0c917114",
+      "status": 1,
+      "gas": 2379555
+    },
+    {
+      "case": "fund",
+      "block": 2,
+      "tx": "0x7012a8651e957178c80ca923be20f48c630325b39d69c2ecd34f050f52def4c4",
+      "status": 1,
+      "gas": 21055
+    },
+    {
+      "case": "missing PQ",
+      "block": 3,
+      "tx": "0x9860dd69e831bf4d4ae120b12ba767359b7faf96148c0661af3447714fcb6caa",
+      "status": 0,
+      "gas": 27650,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "missing ECDSA",
+      "block": 4,
+      "tx": "0x824e55f52aa1b09dede8493d3d106bdf5bad9acc123bb972820d706a1376f64a",
+      "status": 0,
+      "gas": 157620,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "wrong PQ key",
+      "block": 5,
+      "tx": "0x64f582ef6463b66231c544954ab42aaf20a7350def99dcb3cb3a76282137e1e2",
+      "status": 0,
+      "gas": 275410,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "wrong chain",
+      "block": 6,
+      "tx": "0xb9cd837f15496f8cfa9fa85dd79066351e1d111c7a95b4df98ef526d6965b040",
+      "status": 0,
+      "gas": 159330,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "changed amount",
+      "block": 7,
+      "tx": "0xc9ca4db00cb611a10ae68c32eb5f2b8dd9a63b60278bf7c1fa56bebe12906614",
+      "status": 0,
+      "gas": 159540,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "expired",
+      "block": 8,
+      "tx": "0x06d055abdd8d84ffdf49c78d26f82dc5e3ccaabc60e7e504650497ec8eac12c9",
+      "status": 0,
+      "gas": 159300,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "insufficient funds",
+      "block": 9,
+      "tx": "0xff1dc8fdd3eabb2cc99654c695df9a1e131f1b15d0cb800fc1260e986ee1e801",
+      "status": 0,
+      "gas": 306124,
+      "nonce": 0,
+      "balance": 10000000000000000000,
+      "received": 0
+    },
+    {
+      "case": "dual authorization",
+      "block": 10,
+      "tx": "0x11fd4bfe7283bcbcb09aa596af9aa199ed21458bd7f147a852ec51661f4fb4b0",
+      "status": 1,
+      "gas": 308698,
+      "nonce": 1,
+      "balance": 9000000000000000000,
+      "received": 1000000000000000000
+    },
+    {
+      "case": "replay",
+      "block": 11,
+      "tx": "0xbf33dc22a55cec6ae771768c645f6887af6125b6bf5554654c19442959cbd7f9",
+      "status": 0,
+      "gas": 159540,
+      "nonce": 1,
+      "balance": 9000000000000000000,
+      "received": 1000000000000000000
+    },
+    {
+      "case": "fresh nonce",
+      "block": 12,
+      "tx": "0x49c834e5c25b17eb6a51c87cec18768257fede51d39104906d10d01c5d7a9eee",
+      "status": 1,
+      "gas": 291574,
+      "nonce": 2,
+      "balance": 8000000000000000000,
+      "received": 2000000000000000000
+    }
+  ],
+  "wallet": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "recipient": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+}
