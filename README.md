@@ -1,4 +1,6 @@
-# XDC hybrid wallet prototype
+# XDC Apothem quantum-proofing test for wallet funds
+
+This pilot will test whether a withdrawal on the Apothem testnet requires both the classical ECDSA signature and the post-quantum ML-DSA-65 signature on the same payment. The Apothem deployment and test results are pending.
 
 Start with the local hybrid wallet. The package includes a candidate Solidity account. All addresses and keys used in the fixture are synthetic. No live deployment is configured.
 
