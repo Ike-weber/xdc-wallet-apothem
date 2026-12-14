@@ -1,5 +1,9 @@
 # XDC Apothem quantum-proofing test for wallet funds
 
+## Try it live: XDC Post-Quantum Wallet
+
+The [`xdc-post-quantum-wallet/`](xdc-post-quantum-wallet/) folder deploys this wallet on the XDC Apothem testnet with a real on-chain ML-DSA-65 verifier, then runs a valid withdrawal and seven attack attempts. One script, disposable keys, test XDC only. See [its README](xdc-post-quantum-wallet/README.md) to get started.
+
 This pilot will test whether a withdrawal on the Apothem testnet requires both the classical ECDSA signature and the post-quantum ML-DSA-65 signature on the same payment. The Apothem deployment and test results are pending.
 
 Start with the local hybrid wallet. The package includes a candidate Solidity account. All addresses and keys used in the fixture are synthetic. No live deployment is configured.
