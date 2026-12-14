@@ -1,0 +1,8 @@
+
+# xdc-post-quantum-wallet: never commit keys or run state
+keys/
+keys.json
+state.json
+results.md
+venv/
+__pycache__/
