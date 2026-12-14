@@ -34,3 +34,38 @@ The ML-DSA verifier is an integration dependency: implement the specified boolea
 2. With disposable keys deploy the verifier and wallet on Apothem, chain ID 51. Deposit test XDC, submit one dual-signed native transfer and reconcile recipient and wallet balances. Check expiry, wrong-chain authorization, replay and missing signatures leave the nonce and balance unchanged. Redeploy or restore the signer from test backups and confirm both keys still authorize a fresh transfer.
 3. Use AI for source review of the account and verifier integration, focusing on signer binding, nonce ordering, signature encoding, key overrides and error handling. Record each finding with file, line and proposed fix. Have an independent engineer manually review each finding and repeat the acceptance tests.
 4. Record commit, compiler and verifier versions, contract addresses, transaction hashes, gas, receipts, before/after balances and open findings. Resolve material issues and rerun tests before widening the pilot.
+
+## HybridAccountV2
+
+`HybridAccountV2.sol` keeps v1's rule — funds move only with BOTH an ECDSA and an
+ML-DSA-65 signature over the same SHA-256 digest — and adds the features that
+comparable post-quantum wallets already ship, while closing the four defects found
+in v1. Run `python test_hybrid_v2.py` (29 checks, no arguments needed).
+
+| Feature | Adapted from | What it changes here |
+|---|---|---|
+| Two-dimensional nonces | ERC-4337 v0.7/v0.8, as used by [standhaft](https://github.com/dispectralabs/standhaft) and [quanta](https://github.com/dilukangelosl/quanta) | Sequences are per channel, so one reverting recipient can no longer freeze every later pre-signed payment |
+| `cancel` | — (v1 had no way to invalidate an authorisation) | Retires a channel's current sequence under the same two signatures |
+| Bounded returndata | — | Copying is capped at `MAX_RETURNDATA` (1,024 bytes); a hostile recipient can no longer bill the relayer for a 100 KB blob |
+| Reentrancy guard (EIP-1153) | — | A recipient can no longer reenter and pull later pre-signed payments forward |
+| `executeBatch` | [standhaft](https://github.com/dispectralabs/standhaft), [pq-agent-wallets](https://github.com/nirholas/pq-agent-wallets) | One authorisation, several calls, all or nothing |
+| Precompile first, verifier fallback | [pq-agent-wallets](https://github.com/nirholas/pq-agent-wallets) (BEP-736 `0x71`) | Chains with a native ML-DSA precompile verify for a few thousand gas instead of ~2M in Solidity |
+| Commitment covers the verified bytes | [standhaft](https://github.com/dispectralabs/standhaft), [pq-smart-wallet](https://github.com/multivmlabs/pq-smart-wallet) | The key that is checked and the key that is used are the same object, so an adapter cannot advertise one key and verify with another |
+| ERC-1271 | [pq-agent-wallets](https://github.com/nirholas/pq-agent-wallets) | The account can sign messages for contracts without a transaction |
+
+Two details worth calling out.
+
+**The precompile's verdict is final whenever it answers.** Falling back to the
+Solidity verifier because the precompile said "no" would turn the fallback into a
+downgrade oracle; the fallback runs only where the precompile is absent and returns
+nothing at all.
+
+**`rawKeyLabel` is advisory and is documented as such.** Nothing on chain can prove
+it describes the same key as `pqKeyCommitment`, because that would mean redoing the
+key expansion on chain. v1's bug was presenting exactly such a label as though it
+were a binding; here the enforced commitment covers the bytes the verifier actually
+consumes, and the human-readable label makes no claim it cannot keep.
+
+Deliberately **not** adopted: quanta's guardian/device recovery and standhaft's
+CREATE2 factory. Recovery changes the "both signatures, always" trust model and
+deserves its own decision rather than arriving as a side effect.
