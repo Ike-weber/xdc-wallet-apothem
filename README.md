@@ -66,6 +66,10 @@ key expansion on chain. v1's bug was presenting exactly such a label as though i
 were a binding; here the enforced commitment covers the bytes the verifier actually
 consumes, and the human-readable label makes no claim it cannot keep.
 
+The survey behind these choices — the other projects, the draft EIPs, the measured
+and published gas figures, and what we chose not to copy — is in
+[docs/post-quantum-wallet-landscape.md](docs/post-quantum-wallet-landscape.md).
+
 Deliberately **not** adopted: quanta's guardian/device recovery and standhaft's
 CREATE2 factory. Recovery changes the "both signatures, always" trust model and
 deserves its own decision rather than arriving as a side effect.
